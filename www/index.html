@@ -86,6 +86,7 @@ button:disabled{opacity:.45;cursor:default}
  .dcard h1{font-size:22px!important}
  .dcard p{margin:0}
  .ups{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #toast{bottom:14px;font-size:10px;padding:6px 10px;max-width:56%}
  .ups button{align-content:start}
  #ov>.card:not(.tcard):not(.scard):not(.dcard){max-width:min(96vw,900px)}
  .dcard{row-gap:10px;padding:12px 16px!important}
@@ -566,9 +567,9 @@ function newRun(){musicStart();ALLY=[];floor=1;kills=0;pendLv=0;P=newPlayer();P1
 /* ---------- combate ---------- */
 function addXp(v){const p=P1||P;p.xp+=v;while(p.xp>=p.nx){p.xp-=p.nx;p.lvl++;p.nx=6+p.lvl*4;pendLv++}}
 function burst(x,y,c,n,sp=40){for(let i=0;i<n&&PT.length<320;i++){const a=Math.random()*6.283,s=sp*(.3+Math.random());PT.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.3+Math.random()*.4,c})}}
-function vaccine(x,y){if(Math.random()<.5){agentOn(x,y);return}P.immune=20;P.goat=20;P.agent=0;P.lasso=null;P.charge=0;P.frozen=0;P.slowT=0;goatBan=2.4;for(const c of['#ff3b3b','#ff8a1f','#ffd23f','#5aff8a','#3a6fd8','#b05cff'])burst(P.x,P.y,c,6,55);shake=4;sfx(880,.2,'square',.04,660);setTimeout(goatSound,150);toast('¡Vacuna! Eres la cabra por 20 segundos')}
+function vaccine(x,y){if(Math.random()<.5){agentOn(x,y);return}P.immune=20;P.goat=20;P.agent=0;P.lasso=null;P.charge=0;P.frozen=0;P.slowT=0;goatBan=2.4;for(const c of['#ff3b3b','#ff8a1f','#ffd23f','#5aff8a','#3a6fd8','#b05cff'])burst(P.x,P.y,c,6,55);shake=4;sfx(880,.2,'square',.04,660);setTimeout(goatSound,150);toast('Inmune y súper rápida por 20 segundos')}
 function agentOn(x,y){P.immune=20;P.agent=20;P.goat=0;P.bombT=1.5;P.lasso=null;P.charge=0;P.frozen=0;P.slowT=0;agentBan=2.6;burst(x,y,'#fff',18,50);burst(x,y,'#555',14,40);shake=5;
-  [196,196,233,262].forEach((f,i)=>setTimeout(()=>sfx(f,.22,'square',.05),i*180));toast('¡Vacuna! Eres Teresa por 20 segundos')}
+  [196,196,233,262].forEach((f,i)=>setTimeout(()=>sfx(f,.22,'square',.05),i*180));toast('Inmune por 20 segundos: ametralladoras y bombas')}
 function agentAtk(){P.bombT-=1/60;if(P.cd>0)return;const L=E.filter(e=>!e.dead&&!(e.fallT>0)&&!e.armor&&!(e.z>8)).map(e=>[e,Math.hypot(e.x-P.x,e.y-P.y)]).filter(a=>a[1]<110).sort((a,b)=>a[1]-b[1]);
   if(!L.length)return;const aim=e=>{const tp=e.k==='bigeye'?pupil(e):e.k==='spider'?spiderAim(e):[e.x,e.y];return Math.atan2(tp[1]-P.y,tp[0]-P.x)};
   const a1=aim(L[0][0]),a2=L.length>1?aim(L[1][0]):a1+Math.PI;P.gun=(P.gun||0)^1;
@@ -597,8 +598,8 @@ function goatSound(){if(muted)return;try{if(!AC)AC=new(window.AudioContext||wind
 function goatAtk(){if(P.cd>0)return;let best=null,bd=95;for(const e of E){if(e.dead||e.fallT>0||e.armor||e.z>8)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;best=e}}
   if(!best)return;const tp=best.k==='bigeye'?pupil(best):best.k==='spider'?spiderAim(best):[best.x,best.y],a=Math.atan2(tp[1]-P.y,tp[0]-P.x);
   if(bd<18){const sv=P.dmg,sc=P.cone;P.dmg=Math.max(2.5,P.dmg*1.5);P.cone=1.2;doPunch(a,18);P.dmg=sv;P.cone=sc;P.cd=.3;if(Math.random()<.15)goatSound();return}
-  goatBeam(a);P.cd=.45}
-function goatBeam(a0){const d=Math.max(2.2,P.dmg*1.3);for(let i=0;i<Math.min(3,P.shots);i++){const a=a0+(i-(Math.min(3,P.shots)-1)/2)*.15,cx=Math.cos(a),cy=Math.sin(a);let x=P.x,y=P.y-5,len=0;const pts=[];
+  goatBeam(a);P.cd=.5}
+function goatBeam(a0){const d=Math.max(2.2,P.dmg*1.3),n=8+Math.min(4,(P.shots-1)*2);for(let i=0;i<n;i++){const a=a0+i*6.2832/n,cx=Math.cos(a),cy=Math.sin(a);let x=P.x,y=P.y-5,len=0;const pts=[];
     while(len<115){x+=cx*2;y+=cy*2;len+=2;if(solid(x,y)){hitCar(x,y,d);break}pts.push([x,y])}
     for(const e of E){if(e.dead||e.armor)continue;if(e.k==='spider'){for(const[qx,qy]of pts)if(spiderHit(e,qx,qy,d,3))break;continue}for(const[qx,qy]of pts)if(hitT(e,qx,qy,2)){if(e.shield>0){}else{if(e.k==='bigeye'){const pp=pupil(e);if(Math.hypot(qx-pp[0],qy-pp[1])>5)continue;e.ok=1}hitE(e,d);e.ok=0}break}}
     P.beams.push({x1:P.x,y1:P.y-5,x2:x,y2:y,l:.2,rb:1})}
@@ -1509,12 +1510,12 @@ function draw(){
   // barra del jefe
 
   // cartel de piso
-  if(agentBan>0&&state==='play'){const a=Math.min(1,agentBan*2);X.fillStyle=`rgba(20,20,20,${.85*a})`;X.fillRect(0,H/2-64,W,46);X.fillStyle=`rgba(255,255,255,${.1*a})`;for(let yy=H/2-64;yy<H/2-18;yy+=2)X.fillRect(0,yy,W,1);
-    for(let i=0;i<12;i++){X.fillStyle=`rgba(255,255,255,${.4*a})`;X.fillRect(rnd(W),H/2-64+rnd(46),1,1)}X.globalAlpha=a;X.textAlign='center';X.font='8px "Press Start 2P",monospace';
-    const fl=Math.floor(time*14)%7===0;X.fillStyle=fl?'#999':'#f4f0e8';X.fillText('¡LLEGÓ TERESA,',W/2,H/2-49);X.fillText('LA MUJER CON',W/2,H/2-36);X.fillText('SORPRESA!',W/2,H/2-23);X.globalAlpha=1}
+  if(agentBan>0&&state==='play'){const a=Math.min(1,agentBan*2),wd=W>=240,bh=wd?30:46,y0=Math.round(H*.18);X.fillStyle=`rgba(20,20,20,${.85*a})`;X.fillRect(0,y0,W,bh);X.fillStyle=`rgba(255,255,255,${.1*a})`;for(let yy=y0;yy<y0+bh;yy+=2)X.fillRect(0,yy,W,1);
+    for(let i=0;i<12;i++){X.fillStyle=`rgba(255,255,255,${.4*a})`;X.fillRect(rnd(W),y0+rnd(bh),1,1)}X.globalAlpha=a;X.textAlign='center';X.font='8px "Press Start 2P",monospace';
+    const fl=Math.floor(time*14)%7===0;X.fillStyle=fl?'#999':'#f4f0e8';const L=wd?['¡LLEGÓ TERESA,','LA MUJER CON SORPRESA!']:['¡LLEGÓ TERESA,','LA MUJER CON','SORPRESA!'];L.forEach((t,n)=>X.fillText(t,W/2,y0+12+n*12));X.globalAlpha=1}
   C.style.filter=agentBan>0&&state==='play'?'grayscale(1) contrast(1.15)':'';
-  if(goatBan>0&&state==='play'){const a=Math.min(1,goatBan*2);X.fillStyle=`rgba(0,0,0,${.75*a})`;X.fillRect(0,H/2-58,W,34);X.globalAlpha=a;X.textAlign='left';X.font='8px "Press Start 2P",monospace';
-    let k=0;['¡AHORA ERES','LA CABRA!'].forEach((msg,ln)=>{const tw=X.measureText(msg).width;let cx=Math.round(W/2-tw/2);for(let i=0;i<msg.length;i++){X.fillStyle=RB[(k+Math.floor(time*12))%6];X.fillText(msg[i],cx,H/2-45+ln*13+Math.round(Math.sin(time*10+k)*1.2));cx+=X.measureText(msg[i]).width;k++}});X.globalAlpha=1;X.textAlign='center'}
+  if(goatBan>0&&state==='play'){const a=Math.min(1,goatBan*2),wd=W>=240,bh=wd?22:34,y0=Math.round(H*.18);X.fillStyle=`rgba(0,0,0,${.75*a})`;X.fillRect(0,y0,W,bh);X.globalAlpha=a;X.textAlign='left';X.font='8px "Press Start 2P",monospace';
+    let k=0;(wd?['¡AHORA ERES LA CABRA!']:['¡AHORA ERES','LA CABRA!']).forEach((msg,ln)=>{const tw=X.measureText(msg).width;let cx=Math.round(W/2-tw/2);for(let i=0;i<msg.length;i++){X.fillStyle=RB[(k+Math.floor(time*12))%6];X.fillText(msg[i],cx,y0+14+ln*13+Math.round(Math.sin(time*10+k)*1.2));cx+=X.measureText(msg[i]).width;k++}});X.globalAlpha=1;X.textAlign='center'}
   if(banner>0&&state!=='title'){const a=Math.min(1,banner*2);X.fillStyle=`rgba(0,0,0,${.7*a})`;X.fillRect(0,H/2-18,W,mod?44:32);
     X.globalAlpha=a;X.textAlign='center';X.font='8px "Press Start 2P",monospace';X.fillStyle='#ff5a1f';X.fillText(floor>LAST?'SUPERFICIE '+(floor-LAST):floor===LAST?'AZOTEA: PISO '+floor:'PISO '+floor,W/2,H/2-4);
     X.fillStyle='#f3e9dc';X.fillText(isBoss(floor)?'¡JEFE!':th.n.toUpperCase(),W/2,H/2+9);if(mod){X.fillStyle='#c98cff';X.fillText(mod.n.toUpperCase(),W/2,H/2+21)}X.globalAlpha=1}
