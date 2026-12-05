@@ -49,7 +49,7 @@ button:disabled{opacity:.45;cursor:default}
 #joy i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(243,233,220,.55)}
 #info{position:absolute;left:50%;top:2px;transform:translateX(-50%);background:#000a;padding:1px 8px;font-size:18px;line-height:1.1;white-space:nowrap;pointer-events:none;max-width:98%;overflow:hidden;text-overflow:ellipsis}
 #info.hot{color:var(--lava)}
-#dash{font-size:20px!important;position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(70px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;padding:0;font-size:13px;background:rgba(184,50,26,.55);box-shadow:0 4px 0 rgba(90,19,8,.8),inset 0 2px 0 #ff7a4a}
+#dash{font-size:20px!important;position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(70px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;padding:0;font-size:13px;background:rgba(184,50,26,.55);box-shadow:0 4px 0 rgba(90,19,8,.8),inset 0 2px 0 #ff7a4a}
 .sel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sel button{display:grid;gap:4px;justify-items:center;padding:8px 2px;font-size:13px;min-height:0;background:#170d15;box-shadow:0 0 0 2px #3a2633;line-height:1.3}
 .sel button[aria-pressed=true]{box-shadow:0 0 0 3px var(--lava);background:#2e1418}
@@ -80,7 +80,7 @@ button:disabled{opacity:.45;cursor:default}
  .hud #pause{min-height:22px;min-width:34px;padding:2px 8px;font-size:11px}
  .bb{height:4px}
  #cv{box-shadow:0 0 0 2px #3a2633}
- #dash{width:64px!important;height:64px!important;left:max(46px,calc(env(safe-area-inset-left) + 30px))!important}
+ #dash{width:64px!important;height:64px!important;right:max(46px,calc(env(safe-area-inset-right) + 30px))!important;left:auto!important;bottom:max(44px,env(safe-area-inset-bottom))!important}
  .dcard{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;column-gap:22px;max-width:min(96vw,980px)!important}
  .dcard #laugh{width:86px!important;height:86px!important}
  .dcard h1{font-size:22px!important}
@@ -96,24 +96,35 @@ button:disabled{opacity:.45;cursor:default}
  .dcard .perk{padding:5px 8px}
  .dcard .perk button{padding:7px 8px;font-size:11px}
  .dcard .dl p{font-size:17px;line-height:1.15}
- .scard{grid-template-columns:minmax(0,1.55fr) minmax(230px,1fr);column-gap:16px;align-items:start;max-width:min(97vw,1040px)!important}
+ .scard,.xcard{grid-template-columns:minmax(0,1.55fr) minmax(230px,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:16px;row-gap:8px;align-items:start;max-width:min(97vw,1040px)!important;height:calc(100dvh - 34px);box-sizing:border-box;padding:12px 14px!important;overflow:hidden}
+ .scard>h2,.xcard>h2{font-size:14px}
+ .sbtn{grid-column:2;grid-row:4;display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+ .sbtn button{min-height:40px;padding:8px;font-size:12px}
+ .scard>.det,.xcard>.det{max-height:100%;overflow-y:auto}
+ .xcard .sel{grid-column:1;grid-row:3/5;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;max-height:100%;overflow-y:auto;padding:3px;align-content:start}
+ .xcard>.det{grid-column:2;grid-row:3;grid-template-columns:1fr;justify-items:center;text-align:center}
+ .xcard>.sbtn{grid-template-columns:1fr}
+ .xcard>h2,.xcard>p{grid-column:1/-1}
  .scard>h2{grid-column:1/-1}
  .scard>p{grid-column:1/-1;margin:0!important}
- .scard .sel{grid-column:1;grid-row:3/7;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;max-height:calc(100dvh - 110px);overflow-y:auto;padding:3px;align-content:start}
+ .scard .sel{grid-column:1;grid-row:3/5;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;max-height:100%;overflow-y:auto;padding:3px;align-content:start}
  .scard .sel button{padding:5px 2px!important;font-size:13px!important}
  .scard .sel canvas{width:40px!important;height:46px!important}
  .scard>.det{grid-column:2;grid-row:3;grid-template-columns:1fr;justify-items:center;text-align:center}
- .scard>.det canvas{width:60px;height:70px}
+ .scard>.det canvas{width:48px;height:56px}
+ .scard .det p,.xcard .det p{font-size:16px!important;line-height:1.1}
+ .scard .det b,.xcard .det b{font-size:12px}
+ .xcard .det canvas{width:60px!important;height:60px!important}
+ .st{font-size:15px}
  .scard>.det .st{text-align:center}
- .scard>button{grid-column:2}
 }@media (orientation:landscape) and (max-height:620px){
  .card{max-width:min(96vw,1000px)!important}
  .tcard{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:20px}
  .tcard h1{grid-column:1/-1;font-size:clamp(18px,5vh,30px)!important}
- .tcard #scene{grid-row:2/6;width:auto!important;height:min(62vh,300px)!important}
+ .tcard>button{min-height:36px;padding:8px 10px}
+ .tcard #scene{grid-row:2/8;width:auto!important;height:min(62vh,300px)!important}
  .tcard>button,.tcard>p{grid-column:2}
- #dash{bottom:max(24px,env(safe-area-inset-bottom))!important}
-}
+ }
 .card{background:var(--panel);box-shadow:0 0 0 3px #3a2633,0 0 0 6px #120a10,0 0 0 9px #5b4670;padding:20px;max-width:420px;width:100%;display:grid;gap:12px;text-align:center}
 .card h1{font:24px/1.35 "Press Start 2P",monospace;color:var(--lava);margin:0;text-shadow:3px 3px 0 #5a1308;text-wrap:balance}
 .card h2{font:16px/1.4 "Press Start 2P",monospace;margin:0;color:#ffd23f}
@@ -151,7 +162,7 @@ button:disabled{opacity:.45;cursor:default}
 </script>
 <script>
 {
-const C=document.getElementById('cv'),X=C.getContext('2d');
+const C=document.getElementById('cv');let X=C.getContext('2d');
 const T=8,LAST=30;let COLS=18,W=COLS*T,ROWS=26,H=ROWS*T,LAND=false;
 X.imageSmoothingEnabled=false;
 const $=id=>document.getElementById(id);
@@ -344,7 +355,7 @@ const PERKS=[{k:'vida',t:'Vida',d:'+2 de vida al empezar'},{k:'fuerza',t:'Fuerza
 
 /* ---------- guardado ---------- */
 const KEY='torre-hundida-v1';
-const M={souls:0,best:0,vida:0,fuerza:0,prisa:0,wins:0,threat:0,hero:'mago',seen:[],unl:['mago','humano','coneja']};
+const M={souls:0,best:0,vida:0,fuerza:0,prisa:0,wins:0,threat:0,hero:'mago',seen:[],unl:['mago','humano','coneja'],kc:{}};
 try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}}
 
@@ -599,7 +610,7 @@ function explode(x,y){carsNear(x,y,20,6);
   for(const o of E)if(!o.dead&&!ED[o.k].boss&&Math.hypot(o.x-x,o.y-y)<18)hitE(o,5);
 }
 function killE(e){
-  if(e.dead)return;e.dead=true;kills++;
+  if(e.dead)return;e.dead=true;kills++;if(!M.kc)M.kc={};M.kc[e.k]=(M.kc[e.k]||0)+1;
   const c={skel:'#e8e4d8',bat:'#8d4aa0',bomb:'#c8323a',slime:'#5ab04a',eye:'#f4f0e8',imp:'#d23c2c',ghost:'#c9f0ff',garg:'#9aa0ad',boss:'#ffd23f',bball:'#e0702a',snow:'#f4f8ff',sam:'#2c3e9a',yeti:'#f4f4f4',ufo:'#7aff8a',cross:'#c8602a',madremonte:'#3a8a3a',diablo:'#d23c2c',treant:'#3a8a3a',candil:'#ff7a1a',cura:'#1a1420',sombreron:'#1b1b22',perrone:'#1b1b22',caiman:'#4a7a3a',baby:'#c05aff',flesh:'#c8323a',spider:'#8d4aa0',robote:'#9aa0ad',voley:'#ffd23f',janitor:'#7a8a8a',bigeye:'#f4f0e8',police:'#9aa0ad',wraith:'#b8e8ff',zombie:'#7ab06a',mouse:'#8a8a94',printer:'#d8d8d0',dragon:'#e8402a',brain:'#ff9ac0',arch:'#e8e4d8',guard:'#2c3e7a',witch:'#b05cff'}[e.k];
   const bs=!!ED[e.k].boss;burst(e.x,e.y,c,bs?40:10);sfx(bs?70:320,.12,'square',.04,-200);
   if(bs&&e.k!=='dragon'){for(let i=0;i<8;i++)G.push({x:e.x+(Math.random()-.5)*24,y:e.y+(Math.random()-.5)*16,v:Math.ceil(e.xp/8)});G.push({x:e.x,y:e.y+10,heart:1});bossRef=null;shake=8}
@@ -833,6 +844,7 @@ function showTitle(){
   <canvas id="scene" width="96" height="128" style="width:min(100%,calc(58vh*.75));aspect-ratio:3/4;image-rendering:pixelated;margin:0 auto;display:block;box-shadow:0 0 0 2px #3a2633"></canvas>
   <button class="go" data-act="select">Jugar</button>
   <button data-act="coop">Cooperativo (2 jugadores)</button>
+  <button data-act="dex">Enciclopedia de villanos</button>
   <button data-act="shop">Tienda de almas</button>
   <button data-act="mute">${muted?'Activar sonido':'Silenciar'}</button>
   <p class="dim">Mejor marca: ${rec} · Almas: ${M.souls}${M.threat?' · Amenaza: '+M.threat:''}</p></div>`;
@@ -944,12 +956,12 @@ function drawScene(){const c=$('scene');if(!c)return;const x=c.getContext('2d');
 function paintHeroes(){ov.querySelectorAll('canvas[data-hc]').forEach(c=>{const x=c.getContext('2d');x.clearRect(0,0,12,14);x.globalCompositeOperation='source-over';x.drawImage(S[c.dataset.hc+'1'].n,0,0);if(c.dataset.lk){x.globalCompositeOperation='source-in';x.fillStyle='#05030a';x.fillRect(0,0,12,14);x.globalCompositeOperation='source-over'}})}
 function pips(v,max){const n=Math.max(1,Math.min(6,Math.round(v/max*6)));return '■'.repeat(n)+'□'.repeat(6-n)}
 function showSelect(){
-  const sy=ov.querySelector('.sel')?ov.scrollTop:0;
+  const sy=ov.querySelector('.sel')?ov.scrollTop:0,sl0=ov.querySelector('.scard .sel'),sy2=sl0?sl0.scrollTop:0;
   state='title';ov.classList.remove('hide');const pv=selPrev?HEROES.find(h=>h.id===selPrev):heroNow(),lk=!isUnl(pv.id),cost=heroCost(pv.id);
   ov.innerHTML=`<div class="card scard"><h2>Elige personaje</h2><p class="dim" style="margin:0 0 8px">Almas: ${M.souls} · Desbloqueados: ${HEROES.filter(h=>isUnl(h.id)).length}/${HEROES.length}</p><div class="sel">${HEROES.map(h=>{const l=!isUnl(h.id);return `<button data-hero="${h.id}" aria-pressed="${h.id===pv.id}" aria-label="${l?'Personaje bloqueado':h.n}"><canvas data-hc="${h.id}" ${l?'data-lk="1"':''} width="12" height="14"></canvas><span class="nm">${l?'🔒 '+heroCost(h.id):h.n}</span></button>`}).join('')}</div>
   ${lk?`<div class="det"><canvas data-hc="${pv.id}" data-lk="1" width="12" height="14"></canvas><div><b>???</b><p class="dim" style="margin:4px 0">Personaje bloqueado. Desbloquéalo para descubrir quién es.</p></div></div>`:(h=>`<div class="det"><canvas data-hc="${h.id}" width="12" height="14"></canvas><div><b>${h.n}</b><p class="dim" style="margin:4px 0">${h.d}</p><div class="st">Vida <span>${pips(h.hp,11)}</span><br>Rapidez <span>${pips(h.spd,58)}</span><br>Daño <span>${pips(h.dmg*h.rate*h.shots,4)}</span></div></div></div>`)(pv)}
-  ${lk?`<button class="go" data-unlock="${pv.id}" ${M.souls<cost?'disabled':''}>${M.souls<cost?'Necesitas '+cost+' almas':'Desbloquear por '+cost+' almas'}</button>`:(selCoop?`<button class="go" data-act="coop">Listo, usar a ${pv.n}</button>`:`<button class="go" data-act="go">Subir con ${pv.n}</button>`)}${selCoop?'':'<button data-act="title">Volver</button>'}</div>`;
-  paintHeroes();ov.scrollTop=sy;
+  <div class="sbtn">${lk?`<button class="go" data-unlock="${pv.id}" ${M.souls<cost?'disabled':''}>${M.souls<cost?'Necesitas '+cost+' almas':'Desbloquear ('+cost+' almas)'}</button>`:(selCoop?`<button class="go" data-act="coop">Usar a ${pv.n}</button>`:`<button class="go" data-act="go">Jugar</button>`)}${selCoop?'':'<button data-act="title">Volver</button>'}</div></div>`;
+  paintHeroes();ov.scrollTop=sy;{const sl=ov.querySelector('.scard .sel');if(sl)sl.scrollTop=sy2}
 }
 function showShop(from){
   ov.innerHTML=`<div class="card"><h2>Tienda de almas</h2><p class="dim">Tienes ${M.souls} almas. Las mejoras son permanentes.</p>${shopHTML()}
@@ -990,12 +1002,14 @@ ov.addEventListener('click',e=>{
   if(b.dataset.up){const u=UP.find(x=>x.id===b.dataset.up);u.f(P);P.ups[u.id]=(P.ups[u.id]||0)+1;pendLv--;if(pendLv>0)showLevel();else{state='play';ov.classList.add('hide')}return}
   if(b.dataset.buy){const k=b.dataset.buy,cost=10+M[k]*12;if(M.souls>=cost&&M[k]<8){M.souls-=cost;M[k]++;save();sfx(880,.1);
     if(state==='title')showShop(ov.dataset.from);else{const card=b.closest('.card');const tmp=document.createElement('div');tmp.innerHTML=shopHTML();card.querySelectorAll('.perk').forEach((p,i)=>p.replaceWith(tmp.children[0]))}}return}
+  if(b.dataset.ek){showDex(b.dataset.ek);return}
   if(b.dataset.hero){const id=b.dataset.hero;if(isUnl(id)){M.hero=id;selPrev=null;save()}else selPrev=id;sfx(660,.06);showSelect();return}
   if(b.dataset.unlock){const id=b.dataset.unlock,c=heroCost(id);if(M.souls>=c&&!isUnl(id)){M.souls-=c;M.unl.push(id);M.hero=id;selPrev=null;save();sfx(523,.3,'square',.05,523);toast('¡Desbloqueaste a '+HEROES.find(h=>h.id===id).n+'!')}showSelect();return}
   const a=b.dataset.act;
   if(a==='mute'){muted=!muted;b.textContent=muted?'Activar sonido':'Silenciar';if(muted)musicStop();else musicStart();return}
   if(a==='select'){showSelect();return}
   if(a==='coop'){selCoop=false;showCoop();return}
+  if(a==='dex'){showDex();return}
   if(a==='cpick'){selCoop=true;selPrev=null;showSelect();return}
   if(a==='chost'){startHost();return}
   if(a==='cjoin'){showJoin();return}
@@ -1006,6 +1020,29 @@ ov.addEventListener('click',e=>{
   if(b.dataset.gup){NET&&NET.send({t:'up',id:b.dataset.gup});ov.classList.add('hide');toast('Mejora elegida');return}
   if(a==='go')newRun();else if(a==='shop')showShop('title');else if(a==='title')showTitle();else if(a==='resume')togglePause();else if(a==='quit')die();
 });
+
+/* ---------- enciclopedia ---------- */
+const DXO=['skel','bat','arch','bomb','mouse','printer','janitor','slime','voley','guard','cross','zombie','eye','police','robote','ufo','wraith','imp','witch','ghost','garg','treant','perrone','flesh','boss','bball','snow','sam','yeti','brain','dragon','caiman','baby','spider','bigeye','candil','cura','sombreron','madremonte','diablo'];
+const DXD={skel:'Oficinista muerto que sigue cumpliendo horario. Lento pero insistente.',bat:'Vive en los ductos del aire acondicionado y ataca en bandada.',arch:'Esqueleto que guarda distancia y dispara flechas.',bomb:'Corre hacia ti y explota cuando está cerca.',mouse:'Ratón con alas, rapidísimo y frágil.',printer:'Impresora que camina sola. Nadie sabe quién la mandó a imprimir.',janitor:'Conserje poseído que lanza trapeadores desde lejos.',slime:'Dinosaurio pequeño que te persigue y se lanza a morder.',voley:'Lanza balones que rebotan por las paredes.',guard:'Guardia de seguridad que dispara ráfagas.',cross:'Barril que explota en forma de cruz.',zombie:'Escupe ácido que deja charcos en el piso.',eye:'Ojo con alas que dispara rayos.',police:'Policía con casco robótico. Sus disparos aturden.',robote:'Robot que dispara balas que te persiguen.',ufo:'Ovni que se teletransporta y dispara desde arriba.',wraith:'Espectro que atraviesa paredes y aguanta mucho.',imp:'Diablillo becario que embiste de repente.',witch:'Hechicera de Recursos Humanos: lanza orbes y se teletransporta.',ghost:'Alma en pena que atraviesa las paredes.',garg:'Gárgola de piedra, lenta y muy dura.',treant:'Árbol seco de terror. Si te alcanza, te enreda con raíces.',perrone:'Perro negro de ojos rojos que acompaña al Sombrerón.',flesh:'Masa de carne que bloquea las escaleras.',boss:'El Gerente: dispara en todas direcciones y no acepta renuncias.',bball:'Balón gigante que salta y cae encima de ti.',snow:'Muñeco de nieve gigante que congela con sus bolas.',sam:'El Tío Metralla y su ametralladora enorme.',yeti:'Gran Mono Blanco: lanza pedazos de piso que se vuelven lava.',brain:'Cerebro flotante con escudo que refleja tus ataques.',dragon:'Dragón celestial que se divide en dragones más pequeños.',caiman:'Hombre Caimán: rápido y de mordida brutal.',baby:'Bebé galáctico con rayos mentales.',spider:'Araña mecánica: primero rómpele las patas.',bigeye:'Ojo Supremo: solo le haces daño en la pupila.',candil:'La Candileja: bola de fuego que deja el piso ardiendo.',cura:'Cura sin cabeza que te lanza su propia cabeza.',sombreron:'Jinete con sombrero gigante que atrapa y suelta perros.',madremonte:'Guardiana del monte: raíces, hojas y árboles a su servicio.',diablo:'El Patas: el jefe final de la azotea. Se hace gigante.'};
+const ICO={};
+function enemyIcon(k){if(ICO[k])return ICO[k];if(S[k])return ICO[k]=S[k].n;
+  const c=document.createElement('canvas');c.width=c.height=48;const ox=X;X=c.getContext('2d');X.imageSmoothingEnabled=false;
+  const e={k,x:24,y:k==='diablo'?28:24,hp:10,mhp:10,r:ED[k].r,t:1,flash:0,z:0,ph:1,scl:.8,wk:0,dead:false,id:-1,ang:Math.PI/2,lv:0,cd:9,dashT:9,aim:Math.PI/2,
+    legs:Array.from({length:8},()=>({hp:1,mx:1,fl:0})),hist:Array.from({length:40},(_,j)=>({x:24-(39-j)*.45,y:24+Math.sin(j/4)*3}))};
+  try{({flesh:drawFlesh,dragon:drawDragon,diablo:drawDiablo,candil:drawCandil,spider:drawSpider,bigeye:drawBigEye})[k](e)}catch(err){}
+  X=ox;const d=c.getContext('2d').getImageData(0,0,48,48).data;let x0=48,y0=48,x1=-1,y1=-1;for(let y=0;y<48;y++)for(let x=0;x<48;x++)if(d[(y*48+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return ICO[k]=c;const t=document.createElement('canvas');t.width=x1-x0+1;t.height=y1-y0+1;t.getContext('2d').drawImage(c,-x0,-y0);return ICO[k]=t}
+function paintDex(){ov.querySelectorAll('canvas[data-ic]').forEach(c=>{const x=c.getContext('2d'),im=enemyIcon(c.dataset.ic),sz=c.width,sc=(sz-4)/Math.max(im.width,im.height);x.imageSmoothingEnabled=false;x.clearRect(0,0,sz,sz);
+  x.globalCompositeOperation='source-over';x.drawImage(im,Math.round((sz-im.width*sc)/2),Math.round((sz-im.height*sc)/2),im.width*sc,im.height*sc);if(c.dataset.lk){x.globalCompositeOperation='source-in';x.fillStyle='#05030a';x.fillRect(0,0,sz,sz);x.globalCompositeOperation='source-over'}})}
+function dexType(k){return k==='diablo'?'Jefe final':k==='madremonte'?'Jefa de la superficie':ED[k].boss?'Jefe':k==='treant'||k==='perrone'?'Enemigo de la superficie':'Enemigo común'}
+function showDex(sel){const sy=ov.querySelector('.xcard .sel')?ov.querySelector('.xcard .sel').scrollTop:0;state='title';ov.classList.remove('hide');
+  const L=DXO.filter(k=>ED[k]),seen=k=>M.seen.includes(k),n=L.filter(seen).length,cur=sel||L.find(seen)||L[0],kc=M.kc||{};
+  ov.innerHTML=`<div class="card xcard"><h2>Enciclopedia de villanos</h2><p class="dim" style="margin:0">Descubiertos: ${n}/${L.length} · Toca uno para ver su ficha</p>
+  <div class="sel">${L.map(k=>`<button data-ek="${k}" aria-pressed="${k===cur}" aria-label="${seen(k)?ED[k].n:'Villano sin descubrir'}"><canvas data-ic="${k}" ${seen(k)?'':'data-lk="1"'} width="48" height="48" style="width:40px;height:40px;image-rendering:pixelated"></canvas><span class="nm">${seen(k)?ED[k].n:'???'}</span>${ED[k].boss&&seen(k)?'<span class="nm" style="color:#ff5a1f">Jefe</span>':''}</button>`).join('')}</div>
+  ${seen(cur)?`<div class="det"><canvas data-ic="${cur}" width="72" height="72" style="width:84px;height:84px;image-rendering:pixelated"></canvas><div><b>${ED[cur].n}</b><p style="margin:2px 0;color:#ff5a1f">${dexType(cur)}</p><p class="dim" style="margin:4px 0">${DXD[cur]||''}</p><p style="margin:0;color:#ffd23f">Derrotados: ${kc[cur]||0}</p></div></div>`
+  :`<div class="det"><canvas data-ic="${cur}" data-lk="1" width="72" height="72" style="width:84px;height:84px;image-rendering:pixelated"></canvas><div><b>???</b><p class="dim" style="margin:4px 0">Todavía no te has cruzado con este villano. Sigue subiendo la torre para descubrirlo.</p></div></div>`}
+  <div class="sbtn"><button data-act="title">Volver</button></div></div>`;
+  paintDex();const sl=ov.querySelector('.xcard .sel');if(sl)sl.scrollTop=sy}
 
 /* ---------- cooperativo ---------- */
 const CODEC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1054,7 +1091,7 @@ function onGuestMsg(m){
     setTimeout(()=>{ov.classList.remove('hide');devilLaugh();ov.innerHTML=`<div class="card dcard"><div class="dl"><canvas id="laugh" width="40" height="40" style="width:120px;height:120px;image-rendering:pixelated;margin:0 auto;display:block"></canvas><h1>Cayeron los dos</h1><p>Llegaron ${m.floor>LAST?'a la superficie, zona '+(m.floor-LAST):'al piso '+m.floor} con ${m.kills} bajas.</p><p style="color:#ffd23f">+${runSouls} almas</p><p class="dim">Si el jugador 1 empieza otra partida, entras solo.</p></div><div class="db"><button data-act="cleave">Salir al menú</button></div></div>`;ov.scrollTop=0},700)}}
 function mkSnap(){const o={t:'s',E,B,EB,G,FIRE,PICK,CRATE,ALLY,WARN,EBEAM,ACID,CRACK,DOOR,PT:PT.slice(-90),P:P1,P2,floor,open,th,mod,lavaRows,flDark,banner,shake,sx,spx,kills,COLS,ROWS,g:g.map(r=>r.join('')).join('|'),BLOCKS,DECO,sfx:SFXQ,goatBan,agentBan};SFXQ=[];
   return JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*100)/100:(k==='h'&&v&&v.id&&v.n)?{id:v.id,proj:v.proj,range:v.range}:v)}
-function applySnap(o){E=o.E;B=o.B;EB=o.EB;G=o.G;FIRE=o.FIRE;PICK=o.PICK;CRATE=o.CRATE;ALLY=o.ALLY;WARN=o.WARN;EBEAM=o.EBEAM;ACID=o.ACID;CRACK=o.CRACK;DOOR=o.DOOR;PT=o.PT;P=o.P2;P2=o.P;
+function applySnap(o){for(const e of o.E)if(!M.seen.includes(e.k)){M.seen.push(e.k);save()}E=o.E;B=o.B;EB=o.EB;G=o.G;FIRE=o.FIRE;PICK=o.PICK;CRATE=o.CRATE;ALLY=o.ALLY;WARN=o.WARN;EBEAM=o.EBEAM;ACID=o.ACID;CRACK=o.CRACK;DOOR=o.DOOR;PT=o.PT;P=o.P2;P2=o.P;
   floor=o.floor;open=o.open;th=o.th;mod=o.mod;lavaRows=o.lavaRows;flDark=o.flDark;banner=o.banner;shake=Math.max(shake,o.shake);sx=o.sx;spx=o.spx;kills=o.kills;BLOCKS=o.BLOCKS;DECO=o.DECO;goatBan=o.goatBan;agentBan=o.agentBan;
   if(COLS!==o.COLS||ROWS!==o.ROWS){COLS=o.COLS;ROWS=o.ROWS;W=COLS*T;H=ROWS*T;C.width=W;C.height=H;X.imageSmoothingEnabled=false;fit()}
   g=o.g.split('|').map(r=>Array.from(r,Number));COV=new Uint8Array(COLS*ROWS);BLOCKS.forEach((b,i)=>{for(let yy=b.y;yy<b.y+b.h;yy++)for(let xx=b.x;xx<b.x+b.w;xx++)COV[yy*COLS+xx]=i+1});for(const a of o.sfx||[])sfx(...a)}
@@ -1492,7 +1529,7 @@ function updBoss(){const bo=state==='play'||state==='pause'||state==='level'?E.f
   while(bbEl.children.length>bo.length)bbEl.lastChild.remove();
   bo.forEach((b,i)=>{let r=b.hp/b.mhp;if(b.legs){let a=b.hp,m=b.mhp;for(const l of b.legs){a+=l.hp;m+=l.mx}r=a/m}bbEl.children[i].firstChild.style.width=Math.max(0,r*100)+'%'})}
 function updHud(){updBoss();
-  if(state==='play'&&jid===null){const r=stage.getBoundingClientRect();joy.style.left=(r.width-74)+'px';joy.style.top=(r.height-74)+'px';joy.style.display='block';joy.style.opacity='.45';joy.firstChild.style.transform=''}
+  if(state==='play'&&jid===null){const r=stage.getBoundingClientRect();joy.style.left='74px';joy.style.top=(r.height-74)+'px';joy.style.display='block';joy.style.opacity='.45';joy.firstChild.style.transform=''}
   else if(state!=='play')joy.style.display='none';
   if(!P)return;
   setT(hud.fl,floor>LAST?`S${floor-LAST}`:`P${floor}/${LAST}`);
