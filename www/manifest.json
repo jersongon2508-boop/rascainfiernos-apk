@@ -5,7 +5,7 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
-  "orientation": "portrait",
+  "orientation": "landscape",
   "background_color": "#120a10",
   "theme_color": "#120a10",
   "description": "Roguelite pixel art: escapa de un edificio que se hunde en el infierno.",
