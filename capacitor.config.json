@@ -1,0 +1,8 @@
+{
+  "appId": "com.jerson.rascainfiernos",
+  "appName": "Rascainfiernos",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#120a10"
+  }
+}

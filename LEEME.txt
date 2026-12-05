@@ -1,0 +1,4 @@
+Rascainfiernos - APK
+Cada vez que subes cambios a este repo, GitHub construye el APK solo.
+Míralo en la pestaña Actions -> el último "Construir APK" -> Artifacts -> Rascainfiernos-APK.
+Para actualizar el juego: reemplaza www/index.html y haz Commit.

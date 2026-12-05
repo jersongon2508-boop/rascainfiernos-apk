@@ -1,0 +1,17 @@
+{
+  "name": "Rascainfiernos",
+  "short_name": "Rascainfiernos",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#120a10",
+  "theme_color": "#120a10",
+  "description": "Roguelite pixel art: escapa de un edificio que se hunde en el infierno.",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
