@@ -1185,12 +1185,12 @@ function specUpd(dt){if(state!=='play')return;
     }finally{P=_p}}
   STR=STR.filter(s=>s.k==='axe'||s.k==='bull'||s.k==='sleigh'?s.l>0:!s.done||s.t>-.3);for(const s of STR)if(s.done)s.t-=dt;
 }
-const SPN={mago:'Lluvia de estrellas',noel:'Trineo explosivo',basket:'¡La clavada!',skull:'Infierno',pc:'Pantallazo azul',humano:'Lluvia de bombas',arbol:'Bosque de páramo',ufo471:'Abducción',cono:'Avalancha',barbara:'Torbellino de hacha',coneja:'Carrera loca',diomedes:'¡Parranda!',willy:'Lluvia de molotovs',ariel:'Estampida',bob:'Coz gigante',wilmer:'Pogo metalero',ocoro:'Gran espíritu',silbon:'Silbido de muerte',bruja:'Lluvia de ranas',lissa:'Abanico de cartas',vale:'Hilos totales',mulero:'Banquete',luchador:'Bola huracán',bunuelo:'Mega buñuelazo',nkd:'Salimos por las bandidas',banano:'Resbalón'};
+const SPN={mago:'¿Eso es bala o pólvora?',noel:'¡Llegó diciembre!',basket:'¡Triple!',skull:'¡Se prendió esto!',pc:'Me falta RAM',humano:'Lluvia de bombas',arbol:'Solo frailejones en esta monda',ufo471:'¡Yaper!',cono:'¡Hielo para todo el mundo!',barbara:'¡Vénganse pues!',coneja:'¡Esooooo!',diomedes:'¡Parranda!',willy:'¡Viva la nacho!',ariel:'¡Juepa jé!',bob:'Esto se volvió un mierdero',wilmer:'¿Qué pasó, chino?',ocoro:'¡Que se sienta el sabor!',silbon:'Silbido de la muerte',bruja:'Manada de sapos',lissa:'Inviten gente que culee',vale:'Soy la más bandida',mulero:'Hmmm, ¡qué ricoooo!',luchador:'¿Todos ustedes contra mí solo?',bunuelo:'¡No saben fritar buñuelos!',nkd:'Salimos por las bandidas',banano:'Resbalón'};
 function doSpecial(){
   if(ROLE==='guest'){if(state==='play'&&NET&&P&&P.fury>=100)NET.send({t:'spec'});return}
   if(state!=='play'||!P||P.down||(P.fury||0)<100)return;
   P.fury=0;const h=P.hero,px=P.x,py=P.y,pn=P.pn||1,sp=spPow();
-  specBan={t:2.2,n:'¡'+(SPN[h]||'Especial').replace(/^¡|!$/g,'').toUpperCase()+'!',c:RB[rnd(6)],blue:h==='pc'};lightFlash=.9;shake=Math.max(shake,5);
+  specBan={t:2.6,n:(n=>{n=n.normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g,'').normalize('NFC').toUpperCase();return /[?!]$/.test(n)?n:'¡'+n+'!'})(SPN[h]||'Especial'),c:RB[rnd(6)],blue:h==='pc'};lightFlash=.9;shake=Math.max(shake,5);
   sfx(160,.5,'sawtooth',.07,400);setTimeout(()=>sfx(880,.35,'square',.05,300),140);burst(px,py,'#fff',24,60);
   const all=liveE();
   switch(h){
@@ -2199,7 +2199,7 @@ function draw(){
     const k=Math.min(1,(2.8-taxiBan)*2.5),ease=1-Math.pow(1-k,3);
     if(wd){const tot=tw+8+mw,sx0=Math.round(W/2-tot/2),tx0=-tw+(sx0+tw)*ease;drawTaxiArt(tx0,y0+9,sc,0,1);X.fillStyle='#f6d32a';X.fillText(txt,sx0+tw+8,y0+bh/2+4)}
     else{const tx0=-tw+(W/2-tw/2+tw)*ease;drawTaxiArt(tx0,y0+6,sc,0,1);X.textAlign='center';X.fillStyle='#f6d32a';X.fillText(txt,W/2,y0+bh-9)}X.globalAlpha=1;X.textAlign='center'}
-  if(specBan&&state==='play'){const a=Math.min(1,specBan.t*2),wd=W>=240,y0=Math.round(H*.18),L=wd?[specBan.n]:specBan.n.split(' ');const bh=8+L.length*12;X.fillStyle=`rgba(0,0,0,${.78*a})`;X.fillRect(0,y0,W,bh);X.fillStyle=specBan.c;X.globalAlpha=a;X.fillRect(0,y0,W,1);X.fillRect(0,y0+bh-1,W,1);X.textAlign='center';X.font='8px "Press Start 2P",monospace';L.forEach((t,n)=>{X.fillStyle=n%2?'#fff':specBan.c;X.fillText(t,W/2+Math.round(Math.sin(time*9+n)*1.2),y0+13+n*12)});X.globalAlpha=1}
+  if(specBan&&state==='play'){const a=Math.min(1,specBan.t*2),wd=W>=240,y0=Math.round(H*.18);X.font='8px "Press Start 2P",monospace';const L=[];{let cur='';for(const w of specBan.n.split(' ')){const tt=cur?cur+' '+w:w;if(cur&&X.measureText(tt).width>W-10){L.push(cur);cur=w}else cur=tt}if(cur)L.push(cur)}const bh=8+L.length*12;X.fillStyle=`rgba(0,0,0,${.78*a})`;X.fillRect(0,y0,W,bh);X.fillStyle=specBan.c;X.globalAlpha=a;X.fillRect(0,y0,W,1);X.fillRect(0,y0+bh-1,W,1);X.textAlign='center';X.font='8px "Press Start 2P",monospace';L.forEach((t,n)=>{X.fillStyle=n%2?'#fff':specBan.c;X.fillText(t,W/2+Math.round(Math.sin(time*9+n)*1.2),y0+13+n*12)});X.globalAlpha=1}
   if(goatBan>0&&state==='play'){const a=Math.min(1,goatBan*2),wd=W>=240,bh=wd?22:34,y0=Math.round(H*.18);X.fillStyle=`rgba(0,0,0,${.75*a})`;X.fillRect(0,y0,W,bh);X.globalAlpha=a;X.textAlign='left';X.font='8px "Press Start 2P",monospace';
     let k=0;(wd?['¡AHORA ERES LA CABRA!']:['¡AHORA ERES','LA CABRA!']).forEach((msg,ln)=>{const tw=X.measureText(msg).width;let cx=Math.round(W/2-tw/2);for(let i=0;i<msg.length;i++){X.fillStyle=RB[(k+Math.floor(time*12))%6];X.fillText(msg[i],cx,y0+14+ln*13+Math.round(Math.sin(time*10+k)*1.2));cx+=X.measureText(msg[i]).width;k++}});X.globalAlpha=1;X.textAlign='center'}
   if(banner>0&&state!=='title'){const a=Math.min(1,banner*2);X.fillStyle=`rgba(0,0,0,${.7*a})`;X.fillRect(0,H/2-18,W,mod?44:32);
