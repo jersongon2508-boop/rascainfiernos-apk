@@ -147,6 +147,8 @@ button:disabled{opacity:.45;cursor:default}
  }
 #ov .card .bk{position:absolute!important;left:max(10px,env(safe-area-inset-left))!important;top:max(10px,env(safe-area-inset-top))!important;right:auto!important;width:36px!important;height:36px!important;min-height:0!important;max-width:36px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;grid-column:auto!important;grid-row:auto!important;border-radius:8px;background:#2a1a28!important;box-shadow:0 0 0 2px #5b4670,0 3px 0 #120a10!important;color:#f3e9dc;z-index:3}
 #ov .card .bk:active{transform:translateY(2px)}
+#ov .rcard{grid-template-columns:1fr!important;justify-items:center;align-content:start;gap:6px!important}
+#ov .rcard>*{grid-column:1!important;grid-row:auto!important}
 #ov .mcard{grid-template-columns:1fr!important;justify-items:center;align-content:start}
 #ov .mcard>*{grid-column:1!important;grid-row:auto!important}
 #ov .mcard .sbtn{width:min(100%,520px)}
@@ -1424,15 +1426,42 @@ function pips(v,max){const n=Math.max(1,Math.min(6,Math.round(v/max*6)));return 
 function showSelect(){
   const sy=ov.querySelector('.sel')?ov.scrollTop:0,sl0=ov.querySelector('.scard .sel'),sy2=sl0?sl0.scrollTop:0;
   state='title';ov.classList.remove('hide');const pv=selPrev?HEROES.find(h=>h.id===selPrev):heroNow(),lk=!isUnl(pv.id),cost=heroCost(pv.id);
-  ov.innerHTML=`<div class="card scard">${BK(selCoop?'coop':'title')}<h2>Elige personaje</h2><p class="dim" style="margin:0 0 8px">Almas: ${M.souls} · Desbloqueados: ${HEROES.filter(h=>isUnl(h.id)).length}/${HEROES.length}</p><div class="sel">${HEROES.map(h=>{const l=!isUnl(h.id);return `<button data-hero="${h.id}" aria-pressed="${h.id===pv.id}" aria-label="${l?'Personaje bloqueado':h.n}"><canvas data-hc="${h.id}" ${l?'data-lk="1"':''} width="12" height="14"></canvas><span class="nm">${l?'🔒 '+heroCost(h.id):h.n}</span></button>`}).join('')}</div>
-  ${lk?`<div class="det"><canvas data-hc="${pv.id}" data-lk="1" width="12" height="14"></canvas><div><b>???</b><p class="dim" style="margin:4px 0">Personaje bloqueado. Desbloquéalo para descubrir quién es.</p></div></div>`:(h=>`<div class="det"><canvas data-hc="${h.id}" width="12" height="14"></canvas><div><b>${h.n}</b><p class="dim" style="margin:4px 0">${h.d}</p><p style="margin:0 0 4px;color:#ffd23f">★ Especial: ${SPN[h.id]||''}</p><div class="st">Vida <span>${pips(h.hp,11)}</span><br>Rapidez <span>${pips(h.spd,58)}</span><br>Daño <span>${pips(h.dmg*h.rate*h.shots,4)}</span></div></div></div>`)(pv)}
-  <div class="sbtn">${lk?`<button class="go" data-unlock="${pv.id}" ${M.souls<cost?'disabled':''}>${M.souls<cost?'Necesitas '+cost+' almas':'Desbloquear ('+cost+' almas)'}</button>`:(selCoop?`<button class="go" data-act="coop">Usar a ${pv.n}</button>`:`<button class="go" data-act="go">Jugar</button>`)}</div></div>`;
+  ov.innerHTML=`<div class="card scard">${BK(selCoop?'coop':'title')}<h2>Elige personaje</h2><p class="dim" style="margin:0 0 8px">Almas: ${M.souls} · Desbloqueados: ${HEROES.filter(h=>isUnl(h.id)).length}/${HEROES.length}</p><div class="sel">${HEROES.map(h=>{const l=!isUnl(h.id);return `<button data-hero="${h.id}" aria-pressed="${h.id===pv.id}" aria-label="${l?'Personaje bloqueado':h.n}"><canvas data-hc="${h.id}" ${l?'data-lk="1"':''} width="12" height="14"></canvas><span class="nm">${l?'🔒':h.n}</span></button>`}).join('')}</div>
+  ${lk?`<div class="det"><canvas data-hc="${pv.id}" data-lk="1" width="12" height="14"></canvas><div><b>???</b><p class="dim" style="margin:4px 0">Personaje bloqueado. Consíguelo en la ruleta para descubrir quién es.</p></div></div>`:(h=>`<div class="det"><canvas data-hc="${h.id}" width="12" height="14"></canvas><div><b>${h.n}</b><p class="dim" style="margin:4px 0">${h.d}</p><p style="margin:0 0 4px;color:#ffd23f">★ Especial: ${SPN[h.id]||''}</p><div class="st">Vida <span>${pips(h.hp,11)}</span><br>Rapidez <span>${pips(h.spd,58)}</span><br>Daño <span>${pips(h.dmg*h.rate*h.shots,4)}</span></div></div></div>`)(pv)}
+  <div class="sbtn">${lk?`<button class="go" data-act="ruleta">Ruleta (${RULC} almas)</button>`:(selCoop?`<button class="go" data-act="coop">Usar a ${pv.n}</button>`:`<button class="go" data-act="go">Jugar</button>`)+(HEROES.some(x=>!isUnl(x.id))?`<button data-act="ruleta">Ruleta</button>`:'')}</div></div>`;
   paintHeroes();ov.scrollTop=sy;{const sl=ov.querySelector('.scard .sel');if(sl)sl.scrollTop=sy2}
 }
 const BK=a=>`<button class="bk" data-act="${a}" aria-label="Volver"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>`;
+const RULC=150;let RU=null;
+function rulSil(id){const im=S[id+'1'].n,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#0a0610';x.fillRect(0,0,c.width,c.height);return c}
+function showRuleta(){state='title';ov.classList.remove('hide');const L=HEROES.filter(h=>!isUnl(h.id)).map(h=>h.id);for(let i=L.length-1;i>0;i--){const j=rnd(i+1);[L[i],L[j]]=[L[j],L[i]]}
+  RU={L,ang:0,spin:false,res:null};
+  ov.innerHTML=`<div class="card rcard">${BK('select')}<h2 style="margin:0">Ruleta de personajes</h2><p class="dim" id="rus" style="margin:0">${L.length?'Cada giro cuesta '+RULC+' almas y siempre te da un personaje nuevo · Tienes '+M.souls+' almas':'¡Ya tienes todos los personajes!'}</p>
+  <canvas id="ruc" width="260" height="260" style="width:min(50dvh,260px)!important;height:min(50dvh,260px)!important;max-width:none!important;image-rendering:pixelated;margin:0 auto;display:block"></canvas>
+  <div class="sbtn" id="rub" style="display:grid;grid-template-columns:1fr;gap:8px;width:min(100%,460px)">${L.length?`<button class="go" data-act="rgira" ${M.souls<RULC?'disabled':''}>${M.souls<RULC?'Necesitas '+RULC+' almas':'Girar ('+RULC+' almas)'}</button>`:''}</div></div>`;
+  RU.sil={};for(const id of L)RU.sil[id]=rulSil(id);rulDraw()}
+function rulDraw(){const c=$('ruc');if(!c||!RU)return;const x=c.getContext('2d'),n=Math.max(1,RU.L.length),cx=130,cy=132,R=118;x.imageSmoothingEnabled=false;x.clearRect(0,0,260,260);
+  x.fillStyle='#ffd23f';x.beginPath();x.arc(cx,cy,R+6,0,6.283);x.fill();x.fillStyle='#3a1a0a';x.beginPath();x.arc(cx,cy,R+3,0,6.283);x.fill();
+  for(let i=0;i<n;i++){const a0=RU.ang+i/n*6.283-Math.PI/2,a1=a0+6.283/n;x.fillStyle=RU.res!=null&&RU.res===i?'#ffd23f':['#5a1a3a','#2a1a4a','#6a2a1a'][i%3];x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.fill();
+    x.strokeStyle='#120a10';x.lineWidth=2;x.stroke();const id=RU.L[i];if(!id)continue;const am=(a0+a1)/2,ix=cx+Math.cos(am)*R*.72,iy=cy+Math.sin(am)*R*.72,im=RU.res===i?S[id+'1'].n:RU.sil[id],sc=n>14?1.5:2;x.drawImage(im,Math.round(ix-im.width*sc/2),Math.round(iy-im.height*sc/2),im.width*sc,im.height*sc)}
+  for(let i=0;i<24;i++){const a=i/24*6.283;x.fillStyle=(i+Math.floor(time*6))%2?'#fff6c8':'#ff7a1a';x.beginPath();x.arc(cx+Math.cos(a)*(R+4.5),cy+Math.sin(a)*(R+4.5),2,0,6.283);x.fill()}
+  x.fillStyle='#ffd23f';x.beginPath();x.arc(cx,cy,16,0,6.283);x.fill();x.fillStyle='#c8283a';x.beginPath();x.arc(cx,cy,11,0,6.283);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.moveTo(cx-10,2);x.lineTo(cx+10,2);x.lineTo(cx,22);x.closePath();x.fill();x.fillStyle='#c8283a';x.beginPath();x.moveTo(cx-6,4);x.lineTo(cx+6,4);x.lineTo(cx,17);x.closePath();x.fill()}
+function rulSpin(){if(!RU||RU.spin||!RU.L.length||M.souls<RULC)return;M.souls-=RULC;save();RU.spin=true;RU.res=null;const n=RU.L.length,k=rnd(n);
+  const seg=6.283/n,target=-(k*seg+seg/2)+(Math.random()-.5)*seg*.6,base=RU.ang%6.283;let end=target-6.283*(5+rnd(2));while(end>base-6.283*5)end-=6.283;
+  const st=performance.now(),dur=4200,a0=RU.ang;let lastSeg=-1;$('rus').textContent='Girando...';ov.querySelectorAll('#rub button,.bk').forEach(b=>b.disabled=true);
+  const step=ts=>{if(!RU||!$('ruc'))return;const p=Math.min(1,(ts-st)/dur),e=1-Math.pow(1-p,3);RU.ang=a0+(end-a0)*e;const sg=Math.floor(((-RU.ang)%6.283+6.283)%6.283/seg);if(sg!==lastSeg){lastSeg=sg;sfx(1200+rnd(200),.03,'square',.03)}rulDraw();
+    if(p<1){requestAnimationFrame(step);return}
+    RU.spin=false;RU.res=k;const id=RU.L[k],h=HEROES.find(x=>x.id===id);if(!M.unl.includes(id))M.unl.push(id);M.hero=id;selPrev=null;save();rulDraw();
+    [523,659,784,1046].forEach((f,i)=>setTimeout(()=>sfx(f,.2,'square',.05),i*120));
+    $('rus').innerHTML=`<span style="color:#ffd23f">¡Te salió ${h.n}!</span> · Especial: ${SPN[id]||''}`;
+    const more=HEROES.some(x=>!isUnl(x.id));$('rub').style.gridTemplateColumns=more?'1fr 1fr':'1fr';
+    $('rub').innerHTML=`<button class="go" data-act="go">Jugar con ${h.n}</button>${more?`<button data-act="ruleta" ${M.souls<RULC?'disabled':''}>${M.souls<RULC?'Faltan almas':'Girar otra vez ('+RULC+')'}</button>`:''}`;
+    ov.querySelectorAll('.bk').forEach(b=>b.disabled=false)};
+  requestAnimationFrame(step)}
 function showShop(from){
   ov.innerHTML=`<div class="card">${from==='dead'?'':BK('title')}<h2>Tienda de almas</h2><p class="dim">Tienes ${M.souls} almas. Las mejoras son permanentes.</p>${shopHTML()}
-  <button class="go" data-act="go">${from==='dead'?'Volver al piso 1':'Empezar a subir'}</button></div>`;
+  ${HEROES.some(x=>!isUnl(x.id))?`<button data-act="ruleta">Ruleta de personajes (${RULC} almas)</button>`:''}<button class="go" data-act="go">${from==='dead'?'Volver al piso 1':'Empezar a subir'}</button></div>`;
   ov.dataset.from=from||'';
 }
 function showLevel(){
@@ -1487,6 +1516,8 @@ ov.addEventListener('click',e=>{
   if(a==='dex'){showDex();return}
   if(a==='dext'){showDexX('t');return}
   if(a==='moto'){showMoto();return}
+  if(a==='ruleta'){showRuleta();return}
+  if(a==='rgira'){rulSpin();return}
   if(a==='mgstart'){mgStart();return}
   if(a==='mgcpu'){if(MG&&!MG.run){MG.cpus=MG.cpus===1?2:1;b.textContent='Rivales: '+MG.cpus;mgReset();mgDraw()}return}
   if(a==='mgback'){if(MG)MG.run=false;showTitle();return}
