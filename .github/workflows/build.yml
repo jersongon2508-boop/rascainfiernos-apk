@@ -75,6 +75,26 @@ jobs:
       - name: Copiar el juego
         run: npx cap sync android
 
+      - name: Firma fija y numero de version
+        run: |
+          cat >> android/app/build.gradle <<'EOF'
+
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file('../../keystore/debug.keystore')
+                      storePassword 'android'
+                      keyAlias 'androiddebugkey'
+                      keyPassword 'android'
+                  }
+              }
+              defaultConfig {
+                  versionCode ${{ github.run_number }}
+                  versionName "1.${{ github.run_number }}"
+              }
+          }
+          EOF
+
       - name: Usar siempre la misma firma
         run: |
           mkdir -p ~/.android
